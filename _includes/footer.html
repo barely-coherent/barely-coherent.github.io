@@ -1,0 +1,19 @@
+<footer class="site-footer">
+  <div class="shell footer-shell">
+    <p>&copy; {{ site.time | date: "%Y" }} {{ site.footer.copyright_name }}.</p>
+    <nav aria-label="Footer">
+      {% for item in site.footer.links %}
+        {% assign item_title = item.title %}
+        {% assign item_url = item.url %}
+        {% assign item_external = item.external %}
+        {% if item.external_key %}
+          {% assign external_link = site.external_links[item.external_key] %}
+          {% assign item_title = item_title | default: external_link.label %}
+          {% assign item_url = item_url | default: external_link.url %}
+          {% assign item_external = true %}
+        {% endif %}
+        <a href="{% if item_external %}{{ item_url }}{% else %}{{ item_url | relative_url }}{% endif %}">{{ item_title }}</a>
+      {% endfor %}
+    </nav>
+  </div>
+</footer>

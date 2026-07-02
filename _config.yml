@@ -1,55 +1,135 @@
-# Welcome to Jekyll!
-#
-# This config file is meant for settings that affect your whole blog, values
-# which you are expected to set up once and rarely edit after that. If you find
-# yourself editing this file very often, consider using Jekyll's data files
-# feature for the data you need to update frequently.
-#
-# For technical reasons, this file is *NOT* reloaded automatically when you use
-# 'bundle exec jekyll serve'. If you change this file, please restart the server process.
-#
-# If you need help with YAML syntax, here are some quick references for you:
-# https://learn-the-web.algonquindesign.ca/topics/markdown-yaml-cheat-sheet/#yaml
-# https://learnxinyminutes.com/docs/yaml/
-#
-# Site settings
-# These are used to personalize your new site. If you look in the HTML files,
-# you will see them accessed via {{ site.title }}, {{ site.email }}, and so on.
-# You can create any custom variable you would like, and they will be accessible
-# in the templates via {{ site.myvariable }}.
+title: Barely Coherent
+description: Anonymous daynotes, essays, and projects collected in one quiet place.
+baseurl: ""
+url: "https://barely-coherent.github.io"
+lang: en
+timezone: Asia/Kolkata
+permalink: pretty
+excerpt_separator: "<!--more-->"
 
-title: Your awesome title
-email: your-email@example.com
-description: >- # this means to ignore newlines until "baseurl:"
-  Write an awesome description for your new site here. You can edit this
-  line in _config.yml. It will appear in your document head meta (for
-  Google search results) and in your feed.xml site description.
-baseurl: "" # the subpath of your site, e.g. /blog
-url: "" # the base hostname & protocol for your site, e.g. http://example.com
-twitter_username: jekyllrb
-github_username:  jekyll
+author:
+  name: Barely Coherent
+  uri: https://barely-coherent.github.io
 
-# Build settings
-theme: minima
+markdown: kramdown
+highlighter: rouge
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+
+external_links:
+  github:
+    label: GitHub
+    url: "#"
+
+navigation:
+  - title: About
+    url: /about/
+  - collection_key: daynotes
+  - collection_key: essays
+  - collection_key: projects
+  - external_key: github
+
+footer:
+  copyright_name: Barely Coherent
+  links:
+    - external_key: github
+    - title: RSS
+      url: /feed.xml
+
+collection_views:
+  daynotes:
+    label: Daynotes
+    singular_label: Daynote
+    path: /daynotes/
+    description: A reverse-chronological stream of short entries.
+    sort_by: date
+    reverse: true
+    home:
+      kicker: Daynotes
+      title: Small things worth keeping
+      description: Brief entries for details that would otherwise evaporate by evening.
+      link_label: Browse every daynote
+      limit: 2
+  essays:
+    label: Essays
+    singular_label: Essay
+    path: /essays/
+    description: Longer pieces collected in one place.
+    sort_by: date
+    reverse: true
+    home:
+      kicker: Essays
+      title: Longer thoughts with room to unfold
+      description: Drafted slowly, revised often, and kept simple enough to reread later.
+      link_label: Read the essays
+      limit: 2
+  projects:
+    label: Projects
+    singular_label: Project
+    path: /projects/
+    description: Ongoing work and recent experiments.
+    sort_by: date
+    reverse: true
+    home:
+      kicker: Projects
+      title: Ongoing work, not polished trophies
+      description: A list of things being made, maintained, or carefully left unfinished for now.
+      link_label: See the projects
+      limit: 2
+
+home:
+  eyebrow: The corner of my room.
+  intro_links:
+    - collection_key: daynotes
+    - collection_key: essays
+    - collection_key: projects
+    - external_key: github
+  section_order:
+    - daynotes
+    - essays
+    - projects
+
 plugins:
   - jekyll-feed
+  - jekyll-seo-tag
 
-# Exclude from processing.
-# The following items will not be processed, by default.
-# Any item listed under the `exclude:` key here will be automatically added to
-# the internal "default list".
-#
-# Excluded items can be processed by explicitly listing the directories or
-# their entries' file path in the `include:` list.
-#
-# exclude:
-#   - .sass-cache/
-#   - .jekyll-cache/
-#   - gemfiles/
-#   - Gemfile
-#   - Gemfile.lock
-#   - node_modules/
-#   - vendor/bundle/
-#   - vendor/cache/
-#   - vendor/gems/
-#   - vendor/ruby/
+collections:
+  daynotes:
+    output: true
+    permalink: /daynotes/:name/
+  essays:
+    output: true
+    permalink: /essays/:name/
+  projects:
+    output: true
+    permalink: /projects/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: page
+  - scope:
+      path: ""
+      type: daynotes
+    values:
+      layout: daynote
+  - scope:
+      path: ""
+      type: essays
+    values:
+      layout: essay
+  - scope:
+      path: ""
+      type: projects
+    values:
+      layout: project
+
+feed:
+  collections:
+    essays:
+      path: /feed.xml
+    daynotes:
+      path: /feed/daynotes.xml

@@ -1,0 +1,85 @@
+{% assign collection_view = site.collection_views[include.collection] %}
+{% assign entries = site[include.collection] | sort: collection_view.sort_by %}
+{% if collection_view.reverse %}
+  {% assign entries = entries | reverse %}
+{% endif %}
+
+{% if entries.size == 0 %}
+  <p class="collection-empty">Nothing here yet.</p>
+{% else %}
+  {% if include.mode == "daynotes-archive" %}
+    <ol class="daynote-list">
+      {% for entry in entries %}
+        <li id="{{ entry.slug }}">
+          <time datetime="{{ entry.date | date_to_xmlschema }}">{{ entry.date | date: "%B %-d, %Y" }}</time>
+          {% if entry.title %}
+            <h2><a href="{{ entry.url | relative_url }}">{{ entry.title }}</a></h2>
+          {% endif %}
+          {{ entry.content }}
+          <hr class="listing-divider">
+        </li>
+      {% endfor %}
+    </ol>
+  {% elsif include.mode == "essays-archive" %}
+    <ul class="essay-list">
+      {% for entry in entries %}
+        {% assign words = entry.content | strip_html | split: " " | size %}
+        {% assign reading_time = words | plus: 219 | divided_by: 220 %}
+        <li>
+          <h2><a href="{{ entry.url | relative_url }}">{{ entry.title }}</a></h2>
+          <p class="meta">
+            <time datetime="{{ entry.date | date_to_xmlschema }}">{{ entry.date | date: "%B %-d, %Y" }}</time>
+            · {{ reading_time }} min read
+          </p>
+          <p>{{ entry.excerpt | strip_html | strip_newlines | truncate: 220 }}</p>
+        </li>
+      {% endfor %}
+    </ul>
+  {% elsif include.mode == "projects-archive" %}
+    <ul class="project-list">
+      {% for entry in entries %}
+        <li>
+          <h2><a href="{{ entry.url | relative_url }}">{{ entry.title }}</a></h2>
+          <p>{{ entry.description }}</p>
+          <p class="meta">{{ entry.technologies | join: ", " }} · {{ entry.status }}</p>
+          {% if entry.links %}
+            <p>
+              {% for link in entry.links %}
+                <a href="{{ link.url }}">{{ link.label }}</a>{% unless forloop.last %} · {% endunless %}
+              {% endfor %}
+            </p>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  {% elsif include.mode == "daynotes-preview" %}
+    <ol class="home-list daynote-list">
+      {% for entry in entries limit: include.limit %}
+        <li>
+          <time datetime="{{ entry.date | date_to_xmlschema }}">{{ entry.date | date: "%B %-d, %Y" }}</time>
+          {{ entry.content }}
+        </li>
+      {% endfor %}
+    </ol>
+  {% elsif include.mode == "essays-preview" %}
+    <ul class="home-list">
+      {% for entry in entries limit: include.limit %}
+        <li>
+          <h3><a href="{{ entry.url | relative_url }}">{{ entry.title }}</a></h3>
+          <p class="meta">{{ entry.date | date: "%B %-d, %Y" }}</p>
+          <p>{{ entry.excerpt | strip_html | strip_newlines | truncate: 170 }}</p>
+        </li>
+      {% endfor %}
+    </ul>
+  {% elsif include.mode == "projects-preview" %}
+    <ul class="home-list">
+      {% for entry in entries limit: include.limit %}
+        <li>
+          <h3><a href="{{ entry.url | relative_url }}">{{ entry.title }}</a></h3>
+          <p>{{ entry.description }}</p>
+          <p class="meta">{{ entry.technologies | join: ", " }} · {{ entry.status }}</p>
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+{% endif %}

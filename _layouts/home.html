@@ -1,0 +1,47 @@
+---
+layout: default
+---
+
+<article class="home-page">
+  <section class="home-intro prose" aria-labelledby="home-title">
+    <p class="eyebrow">{{ site.home.eyebrow }}</p>
+    <h1 id="home-title">{{ site.title }}</h1>
+    {{ content }}
+    <ul class="inline-links" aria-label="Home links">
+      {% for link in site.home.intro_links %}
+        {% assign link_title = link.title %}
+        {% assign link_url = link.url %}
+        {% assign link_external = link.external %}
+        {% if link.collection_key %}
+          {% assign collection_view = site.collection_views[link.collection_key] %}
+          {% assign link_title = link_title | default: collection_view.label %}
+          {% assign link_url = link_url | default: collection_view.path %}
+        {% endif %}
+        {% if link.external_key %}
+          {% assign external_link = site.external_links[link.external_key] %}
+          {% assign link_title = link_title | default: external_link.label %}
+          {% assign link_url = link_url | default: external_link.url %}
+          {% assign link_external = true %}
+        {% endif %}
+        <li>
+          <a href="{% if link_external %}{{ link_url }}{% else %}{{ link_url | relative_url }}{% endif %}">{{ link_title }}</a>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  {% for section_key in site.home.section_order %}
+    {% assign section = site.collection_views[section_key] %}
+    {% assign home_section = section.home %}
+    <section class="home-section prose" id="{{ section_key }}" aria-labelledby="{{ section_key }}-title">
+      <p class="eyebrow">{{ home_section.kicker }}</p>
+      <h2 id="{{ section_key }}-title"><a href="{{ section.path | relative_url }}">{{ home_section.title }}</a></h2>
+      <p class="lede">{{ home_section.description }}</p>
+
+      {% assign preview_mode = section_key | append: "-preview" %}
+      {% include collection-items.html collection=section_key mode=preview_mode limit=home_section.limit %}
+
+      <p><a href="{{ section.path | relative_url }}">{{ home_section.link_label }}</a></p>
+    </section>
+  {% endfor %}
+</article>

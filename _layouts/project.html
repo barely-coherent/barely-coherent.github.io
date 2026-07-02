@@ -1,0 +1,39 @@
+---
+layout: default
+---
+
+{% assign collection_view = site.collection_views[page.collection] %}
+
+<article class="entry prose">
+  <header class="entry-header">
+    <p class="eyebrow">{{ collection_view.singular_label }}</p>
+    <h1>{{ page.title }}</h1>
+    {% if page.description %}
+      <p class="lede">{{ page.description }}</p>
+    {% endif %}
+  </header>
+
+  <dl class="project-facts">
+    <div>
+      <dt>Status</dt>
+      <dd>{{ page.status }}</dd>
+    </div>
+    <div>
+      <dt>Technologies</dt>
+      <dd>{{ page.technologies | join: ", " }}</dd>
+    </div>
+    {% if page.links %}
+      <div>
+        <dt>Links</dt>
+        <dd>
+          {% for link in page.links %}
+            <a href="{{ link.url }}">{{ link.label }}</a>{% unless forloop.last %}, {% endunless %}
+          {% endfor %}
+        </dd>
+      </div>
+    {% endif %}
+  </dl>
+
+  {{ content }}
+  <p><a href="{{ collection_view.path | relative_url }}">Back to all {{ collection_view.label | downcase }}</a></p>
+</article>

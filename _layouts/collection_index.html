@@ -1,0 +1,18 @@
+---
+layout: default
+---
+
+{% assign collection_view = site.collection_views[page.collection_key] %}
+{% assign mode = page.collection_key | append: "-archive" %}
+
+<article class="page prose">
+  <header class="page-header">
+    <p class="eyebrow">{{ collection_view.label }}</p>
+    <h1>{{ page.title | default: collection_view.label }}</h1>
+    {% if page.description or collection_view.description %}
+      <p class="lede">{{ page.description | default: collection_view.description }}</p>
+    {% endif %}
+  </header>
+
+  {% include collection-items.html collection=page.collection_key mode=mode %}
+</article>

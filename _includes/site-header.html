@@ -1,0 +1,44 @@
+<header class="site-header">
+  <div class="shell header-shell">
+    <a class="site-title" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+    <div class="header-actions">
+      {% include theme-toggle.html %}
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        Menu
+      </button>
+    </div>
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <ul>
+        {% for item in site.navigation %}
+          {% assign item_title = item.title %}
+          {% assign item_url = item.url %}
+          {% assign item_external = item.external %}
+          {% if item.collection_key %}
+            {% assign collection_view = site.collection_views[item.collection_key] %}
+            {% assign item_title = item_title | default: collection_view.label %}
+            {% assign item_url = item_url | default: collection_view.path %}
+          {% endif %}
+          {% if item.external_key %}
+            {% assign external_link = site.external_links[item.external_key] %}
+            {% assign item_title = item_title | default: external_link.label %}
+            {% assign item_url = item_url | default: external_link.url %}
+            {% assign item_external = true %}
+          {% endif %}
+          <li>
+            {% if item_external %}
+              <a href="{{ item_url }}">{{ item_title }}</a>
+            {% else %}
+              {% assign is_active = false %}
+              {% if page.url == item_url %}
+                {% assign is_active = true %}
+              {% elsif item.collection_key and page.collection == item.collection_key %}
+                {% assign is_active = true %}
+              {% endif %}
+              <a href="{{ item_url | relative_url }}"{% if is_active %} aria-current="page"{% endif %}>{{ item_title }}</a>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </nav>
+  </div>
+</header>
