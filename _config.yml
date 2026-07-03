@@ -28,6 +28,8 @@ navigation:
   - collection_key: daynotes
   - collection_key: essays
   - collection_key: projects
+  - title: Stats
+    url: /stats/
   - external_key: github
 
 footer:
@@ -84,11 +86,9 @@ home:
     - collection_key: daynotes
     - collection_key: essays
     - collection_key: projects
+    - title: Stats
+      url: /stats/
     - external_key: github
-  section_order:
-    - daynotes
-    - essays
-    - projects
 
 plugins:
   - jekyll-feed

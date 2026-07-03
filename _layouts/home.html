@@ -29,19 +29,4 @@ layout: default
       {% endfor %}
     </ul>
   </section>
-
-  {% for section_key in site.home.section_order %}
-    {% assign section = site.collection_views[section_key] %}
-    {% assign home_section = section.home %}
-    <section class="home-section prose" id="{{ section_key }}" aria-labelledby="{{ section_key }}-title">
-      <p class="eyebrow">{{ home_section.kicker }}</p>
-      <h2 id="{{ section_key }}-title"><a href="{{ section.path | relative_url }}">{{ home_section.title }}</a></h2>
-      <p class="lede">{{ home_section.description }}</p>
-
-      {% assign preview_mode = section_key | append: "-preview" %}
-      {% include collection-items.html collection=section_key mode=preview_mode limit=home_section.limit %}
-
-      <p><a href="{{ section.path | relative_url }}">{{ home_section.link_label }}</a></p>
-    </section>
-  {% endfor %}
 </article>

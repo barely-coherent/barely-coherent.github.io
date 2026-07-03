@@ -14,5 +14,9 @@ layout: default
     {% endif %}
   </header>
 
+  {% if page.collection_key == "daynotes" %}
+    {% include daynotes-calendar.html %}
+  {% endif %}
+
   {% include collection-items.html collection=page.collection_key mode=mode %}
 </article>

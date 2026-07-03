@@ -272,7 +272,6 @@ a:focus-visible {
 .page-header,
 .entry-header,
 .home-intro,
-.home-section,
 .daynote-list > li,
 .essay-list > li,
 .project-list > li {
@@ -362,10 +361,6 @@ dl {
   text-decoration: none;
 }
 
-.home-section + .home-section {
-  margin-top: var(--space-xl);
-}
-
 .daynote-list,
 .essay-list,
 .project-list,
@@ -385,6 +380,161 @@ dl {
   border: 0;
   border-top: 1px solid var(--color-border);
   margin: var(--space-l) 0 0;
+}
+
+.daynotes-calendar {
+  width: min(100%, 22rem);
+  margin: var(--space-xl) auto var(--space-2xl);
+  padding: var(--space-m) 0;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-s);
+  align-items: center;
+  margin-bottom: var(--space-s);
+}
+
+.calendar-header h2,
+.calendar-month {
+  margin: 0;
+}
+
+.calendar-header h2 {
+  font-size: 1rem;
+}
+
+.calendar-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.calendar-month {
+  min-width: 7.5rem;
+  color: var(--color-muted);
+  text-align: center;
+  font-size: 0.88rem;
+}
+
+.calendar-nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.45rem;
+  height: 1.45rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-muted);
+  cursor: pointer;
+  font: inherit;
+  transition: color var(--transition), opacity var(--transition);
+}
+
+.calendar-nav:hover,
+.calendar-nav:focus-visible {
+  color: var(--color-text);
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.2rem;
+}
+
+.calendar-weekdays {
+  margin-bottom: 0.2rem;
+  color: var(--color-muted);
+  font-size: 0.72rem;
+}
+
+.calendar-weekdays span {
+  text-align: center;
+}
+
+.calendar-day {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 1.85rem;
+  color: var(--color-muted);
+  text-decoration: none;
+  font-size: 0.82rem;
+}
+
+.calendar-day.has-note {
+  position: relative;
+  color: var(--color-text);
+}
+
+.calendar-day.has-note::after {
+  content: "";
+  position: absolute;
+  bottom: 0.12rem;
+  width: 0.22rem;
+  height: 0.22rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.calendar-day.has-note:hover,
+.calendar-day.has-note:focus-visible {
+  color: var(--color-link-hover);
+}
+
+.calendar-day-empty {
+  visibility: hidden;
+}
+
+@media (max-width: 28rem) {
+  .daynotes-calendar {
+    width: min(100%, 20rem);
+  }
+
+  .calendar-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .calendar-controls {
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .calendar-month {
+    min-width: 0;
+  }
+
+  .calendar-day {
+    min-height: 1.75rem;
+  }
+}
+
+.stats-list {
+  display: grid;
+  gap: var(--space-m);
+}
+
+.stats-list div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-l);
+  padding: var(--space-m) 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.stats-list dt {
+  color: var(--color-muted);
+}
+
+.stats-list dd {
+  margin: 0;
+  color: var(--color-text);
+  font-weight: 700;
 }
 
 blockquote {
